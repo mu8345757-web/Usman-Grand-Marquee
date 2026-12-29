@@ -16,6 +16,7 @@ import { BookingModal } from './components/BookingModal';
 import { ServiceDetailModal, GalleryLightbox } from './components/ServiceDetailModal';
 import { VirtualTourModal } from './components/VirtualTourModal';
 import { AddReviewModal } from './components/AddReviewModal';
+import { IntroLoader } from './components/IntroLoader';
 import {
   Booking,
   GALLERY_ITEMS,
@@ -37,6 +38,7 @@ type LightboxItem = {
 };
 
 export default function App() {
+  const [showIntro, setShowIntro] = useState(true);
   const [currentPage, setCurrentPage] = useState<PageView>('home');
   const [activeSection, setActiveSection] = useState('home');
   const [bookingOpen, setBookingOpen] = useState(false);
@@ -102,6 +104,7 @@ export default function App() {
 
   return (
     <div id="top" className="min-h-screen bg-[#050402] text-[#fffdf7] flex flex-col">
+      {showIntro && <IntroLoader onFinish={() => setShowIntro(false)} />}
       <Navbar
         currentPage={currentPage}
         activeSection={activeSection}

@@ -24,6 +24,30 @@
     background-color: #050402;
     overflow-x: hidden;
   }
+
+  ::selection {
+    background-color: rgba(228, 184, 82, 0.32);
+    color: #fffdf7;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #070503;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #6e5018 0%, #c99635 50%, #6e5018 100%);
+    border-radius: 999px;
+    border: 2px solid #070503;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #966d20 0%, #f5d87e 50%, #966d20 100%);
+  }
 }
 
 .font-script {
@@ -35,16 +59,37 @@
 }
 
 .gold-btn {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(180deg, #fae296 0%, #e6b850 52%, #c9922c 100%);
   color: #100b04;
   box-shadow: 0 2px 16px rgba(228, 184, 82, 0.28), inset 0 1px 0 rgba(255, 250, 224, 0.65);
-  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), filter 180ms ease, box-shadow 180ms ease;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), filter 200ms ease, box-shadow 200ms ease;
+}
+
+.gold-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 253, 238, 0.55) 48%,
+    transparent 74%
+  );
+  transform: translateX(-120%);
+  transition: transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
 }
 
 .gold-btn:hover {
   filter: brightness(1.07);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 24px rgba(228, 184, 82, 0.42), inset 0 1px 0 rgba(255, 252, 235, 0.78);
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 26px rgba(228, 184, 82, 0.48), inset 0 1px 0 rgba(255, 252, 235, 0.85);
+}
+
+.gold-btn:hover::after {
+  transform: translateX(120%);
 }
 
 .gold-btn:active {
@@ -81,9 +126,35 @@
 }
 
 .cta-gold-ribbon {
+  position: relative;
+  overflow: hidden;
   background:
     radial-gradient(ellipse 80% 110% at 50% 0%, rgba(255, 243, 191, 0.55) 0%, rgba(255, 243, 191, 0) 60%),
     linear-gradient(108deg, #f3d277 0%, #ca9530 22%, #f8df90 50%, #c08a28 76%, #f0cd6e 100%);
+}
+
+@keyframes ribbonSheen {
+  0% {
+    transform: translateX(-100%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.cta-gold-ribbon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 252, 230, 0.34) 50%,
+    transparent 100%
+  );
+  animation: ribbonSheen 7.5s ease-in-out infinite;
+  pointer-events: none;
 }
 
 @keyframes modalIn {
@@ -262,6 +333,89 @@
   animation: mapPulseRing 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
+@keyframes introRingExpand {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0.25;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes introCrownDrop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -28px, 0) scale(0.75);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, 3px, 0) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes introLogoReveal {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.34em;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: 0.14em;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes introTrackBar {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-intro-ring {
+  animation: introRingExpand 1.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-intro-crown {
+  animation: introCrownDrop 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-intro-logo {
+  animation: introLogoReveal 820ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-intro-bar {
+  transform-origin: left center;
+  animation: introTrackBar 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes goldTwinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.25);
+  }
+}
+
+.animate-gold-twinkle {
+  animation: goldTwinkle 3.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-ken-burns,
   .animate-modal-in,
@@ -274,8 +428,17 @@
   .animate-hero-settle,
   .animate-crown-float,
   .animate-floral-sway,
-  .animate-map-pulse {
+  .animate-map-pulse,
+  .animate-intro-ring,
+  .animate-intro-crown,
+  .animate-intro-logo,
+  .animate-intro-bar,
+  .animate-gold-twinkle,
+  .cta-gold-ribbon::after {
     animation: none;
+  }
+  .gold-btn::after {
+    transition: none;
   }
   html {
     scroll-behavior: auto;

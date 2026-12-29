@@ -33,13 +33,15 @@ export const CtaBanner: React.FC<CtaBannerProps> = ({ onOpenBooking }) => {
 
       <div className="relative z-10 max-w-[1060px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
         <div className="flex flex-col sm:flex-row items-center gap-4">
-          <CalendarDays
-            className="w-12 h-12 text-[#110c05] shrink-0"
-            strokeWidth={1.7}
-            aria-hidden="true"
-          />
+          <div className="w-14 h-14 rounded-2xl bg-[#0b0804]/12 border border-[#1a1206]/20 flex items-center justify-center shrink-0 shadow-inner">
+            <CalendarDays
+              className="w-9 h-9 text-[#110c05]"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+          </div>
           <div>
-            <h2 className="font-display font-bold text-[26px] sm:text-[31px] leading-tight text-[#110c05]">
+            <h2 className="font-display font-bold text-[26px] sm:text-[32px] leading-tight text-[#110c05]">
               Book Your Event Today!
             </h2>
             <p className="text-[14px] sm:text-[15.5px] font-medium text-[#211708]">
@@ -51,10 +53,13 @@ export const CtaBanner: React.FC<CtaBannerProps> = ({ onOpenBooking }) => {
         <button
           type="button"
           onClick={onOpenBooking}
-          className="px-7 py-3 rounded-full bg-[#0a0805] text-[#fffdf7] hover:bg-[#1a140c] transition-colors inline-flex items-center gap-2 text-[14px] font-semibold whitespace-nowrap shrink-0 shadow-[0_6px_20px_rgba(0,0,0,0.28)] cursor-pointer"
+          className="group px-8 py-3 rounded-full bg-[#0a0805] border border-[#2d210b] text-[#fffdf7] hover:bg-[#191209] hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(0,0,0,0.42)] transition-all duration-200 inline-flex items-center gap-2 text-[14px] font-semibold whitespace-nowrap shrink-0 shadow-[0_6px_20px_rgba(0,0,0,0.28)] cursor-pointer"
         >
           <span>Contact Us</span>
-          <ArrowRight className="w-4 h-4 text-[#f5d980]" aria-hidden="true" />
+          <ArrowRight
+            className="w-4 h-4 text-[#f5d980] transition-transform duration-200 group-hover:translate-x-1"
+            aria-hidden="true"
+          />
         </button>
       </div>
     </section>

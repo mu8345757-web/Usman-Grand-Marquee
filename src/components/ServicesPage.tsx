@@ -163,7 +163,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             {SERVICES_PAGE_ITEMS.map((service) => (
               <div
                 key={service.id}
-                className="group rounded-xl overflow-hidden bg-[#090704] border-[1.5px] border-[#e4b852]/75 hover:border-[#fff0b3] shadow-[0_8px_24px_rgba(0,0,0,0.55)] flex flex-col transition-all duration-200 hover:-translate-y-0.5"
+                className="group rounded-xl overflow-hidden bg-[#090704] border-[1.5px] border-[#e4b852]/75 hover:border-[#fff0b3] shadow-[0_8px_24px_rgba(0,0,0,0.55)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.7),0_0_24px_rgba(228,184,82,0.25)] flex flex-col transition-all duration-300 hover:-translate-y-1.5"
               >
                 {/* Card Top Image */}
                 <div className="relative aspect-[16/10] bg-[#120e08] overflow-hidden">
@@ -222,17 +222,19 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               {TRUST_STRIP.map(({ icon: Icon, line1, line2, filled }, idx) => (
                 <div
                   key={line1}
-                  className={`flex items-center justify-center gap-3 px-3 ${
+                  className={`group flex items-center justify-center gap-3 px-3 py-1.5 transition-transform duration-200 hover:-translate-y-0.5 ${
                     idx > 0 ? 'lg:border-l lg:border-[#e4b852]/30' : ''
                   }`}
                 >
                   <Icon
-                    className={`w-8 h-8 text-[#f4cf75] shrink-0 ${filled ? 'fill-[#f4cf75]' : ''}`}
+                    className={`w-8 h-8 text-[#f4cf75] shrink-0 drop-shadow-[0_0_8px_rgba(244,207,117,0.3)] transition-transform duration-200 group-hover:scale-110 ${
+                      filled ? 'fill-[#f4cf75]' : ''
+                    }`}
                     strokeWidth={1.7}
                     aria-hidden="true"
                   />
                   <div className="leading-tight text-left">
-                    <span className="block text-[13.5px] font-medium text-[#fffdf7] whitespace-nowrap">
+                    <span className="block text-[13.5px] font-semibold text-[#fffdf7] group-hover:text-[#fff0b3] transition-colors whitespace-nowrap">
                       {line1}
                     </span>
                     <span className="block text-[13px] text-[#e8dfce]/92 whitespace-nowrap">
@@ -273,22 +275,22 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenBooking()}
-                    className="relative flex-1 rounded-xl bg-[#090704] border border-[#e4b852]/70 hover:border-[#fff0b3] px-5 py-4 flex items-center justify-center lg:justify-start gap-3.5 text-left transition-colors cursor-pointer"
+                    className="group relative flex-1 rounded-xl bg-[#090704] border border-[#e4b852]/70 hover:border-[#fff0b3] hover:bg-gradient-to-b hover:from-[#e4b852]/18 hover:to-[#090704] hover:shadow-[0_12px_28px_rgba(0,0,0,0.6),0_0_24px_rgba(228,184,82,0.24)] hover:-translate-y-1 px-5 py-4 flex items-center justify-center lg:justify-start gap-3.5 text-left transition-all duration-300 cursor-pointer"
                   >
-                    <span className="absolute -top-3 left-3 w-7 h-7 rounded-full gold-btn inline-flex items-center justify-center text-[13px] font-bold text-[#0c0803] tabular-nums shadow-md">
+                    <span className="absolute -top-3 left-3 w-7 h-7 rounded-full gold-btn inline-flex items-center justify-center text-[13px] font-bold text-[#0c0803] tabular-nums shadow-md transition-transform duration-300 group-hover:scale-110">
                       {step.num}
                     </span>
 
                     {step.isCheckBadge ? (
-                      <span className="w-9 h-9 rounded-full gold-btn inline-flex items-center justify-center shrink-0">
+                      <span className="w-9 h-9 rounded-full gold-btn inline-flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110">
                         <Check className="w-5 h-5 text-[#090704]" strokeWidth={3} aria-hidden="true" />
                       </span>
                     ) : (
-                      <Icon className="w-9 h-9 text-[#f4cf75] shrink-0" strokeWidth={1.6} aria-hidden="true" />
+                      <Icon className="w-9 h-9 text-[#f4cf75] shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:text-[#fff3be]" strokeWidth={1.6} aria-hidden="true" />
                     )}
 
                     <div>
-                      <p className="text-[14.5px] font-semibold text-[#fffdf7] leading-tight">
+                      <p className="text-[14.5px] font-semibold text-[#fffdf7] group-hover:text-[#fff0b3] transition-colors leading-tight">
                         {step.title}
                       </p>
                       <p className="text-[12px] text-[#dfd7c5]/88 mt-0.5">{step.subtitle}</p>

@@ -47,10 +47,10 @@ export const Navbar: React.FC<NavbarProps> = ({
   const linkClass = (active: boolean) =>
     active
       ? 'gold-btn px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap shrink-0 cursor-pointer'
-      : 'px-2.5 py-1.5 rounded-full inline-flex items-center gap-1.5 text-[13px] font-medium text-[#f5eedf]/92 hover:text-[#f8de8c] transition-colors whitespace-nowrap shrink-0 cursor-pointer';
+      : 'px-2.5 py-1.5 rounded-full inline-flex items-center gap-1.5 text-[13px] font-medium text-[#f5eedf]/92 hover:text-[#fff0b3] hover:bg-[#e4b852]/12 transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer';
 
   return (
-    <header className="sticky top-0 z-50 bg-[#050402]/95 backdrop-blur-md border-b border-[#e4b852]/20">
+    <header className="sticky top-0 z-50 bg-[#050402]/94 backdrop-blur-md border-b border-[#e4b852]/28 shadow-[0_4px_24px_rgba(0,0,0,0.55)]">
       <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 h-[74px] flex items-center justify-between gap-4">
         {/* Left: Crown Logo */}
         <a

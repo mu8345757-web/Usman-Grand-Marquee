@@ -264,10 +264,10 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({
                     key={tab.id}
                     type="button"
                     onClick={() => setFilter(tab.id)}
-                    className={`px-5 py-2 rounded-full inline-flex items-center gap-2 text-[13px] font-medium whitespace-nowrap shrink-0 transition-all cursor-pointer ${
+                    className={`px-5 py-2 rounded-full inline-flex items-center gap-2 text-[13px] font-medium whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer ${
                       isActive
                         ? 'gold-btn font-semibold text-[#100b04]'
-                        : 'bg-[#090704] border border-[#e4b852]/65 text-[#f5eedf] hover:border-[#f9e294]'
+                        : 'bg-[#090704] border border-[#e4b852]/65 text-[#f5eedf] hover:border-[#fff0b3] hover:bg-[#e4b852]/12 hover:-translate-y-0.5'
                     }`}
                   >
                     <TabIcon
@@ -304,7 +304,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({
                 return (
                   <article
                     key={rev.id}
-                    className="rounded-xl bg-[#090704] border-[1.5px] border-[#e4b852]/65 p-4 flex flex-col justify-between shadow-[0_6px_20px_rgba(0,0,0,0.45)] min-h-[168px]"
+                    className="rounded-xl bg-[#090704] border-[1.5px] border-[#e4b852]/65 hover:border-[#fff0b3] hover:bg-gradient-to-b hover:from-[#e4b852]/10 hover:to-[#090704] hover:shadow-[0_12px_28px_rgba(0,0,0,0.6),0_0_22px_rgba(228,184,82,0.18)] hover:-translate-y-1 transition-all duration-300 p-4 flex flex-col justify-between shadow-[0_6px_20px_rgba(0,0,0,0.45)] min-h-[168px]"
                   >
                     <div className="flex items-start gap-3">
                       {/* Avatar */}
