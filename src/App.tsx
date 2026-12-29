@@ -40,7 +40,6 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState<PageView>('home');
   const [activeSection, setActiveSection] = useState('home');
   const [bookingOpen, setBookingOpen] = useState(false);
-  const [bookingTab, setBookingTab] = useState<'book' | 'saved'>('book');
   const [bookingEventType, setBookingEventType] = useState<string | undefined>(undefined);
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
   const [aboutModalOpen, setAboutModalOpen] = useState(false);
@@ -96,9 +95,8 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const openBooking = (eventType?: string, tab: 'book' | 'saved' = 'book') => {
+  const openBooking = (eventType?: string) => {
     setBookingEventType(eventType);
-    setBookingTab(tab);
     setBookingOpen(true);
   };
 
@@ -108,7 +106,7 @@ export default function App() {
         currentPage={currentPage}
         activeSection={activeSection}
         onSelectPage={handleSelectPage}
-        onOpenBooking={() => openBooking(undefined, 'book')}
+        onOpenBooking={() => openBooking(undefined)}
         onSelectService={(service) => setSelectedService(service)}
       />
 
@@ -119,7 +117,7 @@ export default function App() {
           <ReviewsPage
             reviews={reviews}
             onAddReview={(rev) => setReviews((prev) => [rev, ...prev])}
-            onOpenBooking={() => openBooking(undefined, 'book')}
+            onOpenBooking={() => openBooking(undefined)}
           />
         ) : currentPage === 'gallery' ? (
           <GalleryPage
@@ -136,12 +134,12 @@ export default function App() {
               setGalleryInitialIdx(idx);
               setGalleryOpen(true);
             }}
-            onOpenBooking={() => openBooking(undefined, 'book')}
+            onOpenBooking={() => openBooking(undefined)}
           />
         ) : currentPage === 'services' ? (
           <ServicesPage
             onSelectService={(service) => setSelectedService(service)}
-            onOpenBooking={(type) => openBooking(type, 'book')}
+            onOpenBooking={(type) => openBooking(type)}
           />
         ) : currentPage === 'about' ? (
           <AboutPage
@@ -152,12 +150,12 @@ export default function App() {
               setGalleryInitialIdx(idx);
               setGalleryOpen(true);
             }}
-            onOpenBooking={() => openBooking(undefined, 'book')}
+            onOpenBooking={() => openBooking(undefined)}
           />
         ) : (
           <>
             <Hero
-              onOpenBooking={() => openBooking(undefined, 'book')}
+              onOpenBooking={() => openBooking(undefined)}
               onOpenVideo={() => setTourOpen(true)}
             />
 
@@ -190,18 +188,13 @@ export default function App() {
         )}
       </main>
 
-      <Footer onOpenBooking={() => openBooking(undefined, 'saved')} />
+      <Footer onOpenBooking={() => openBooking(undefined)} />
 
       <BookingModal
         isOpen={bookingOpen}
         onClose={() => setBookingOpen(false)}
         initialEventType={bookingEventType}
-        initialTab={bookingTab}
-        bookings={bookings}
         onAddBooking={(b) => setBookings((prev) => [b, ...prev])}
-        onDeleteBooking={(id) =>
-          setBookings((prev) => prev.filter((item) => item.id !== id))
-        }
       />
 
       <ServiceDetailModal
@@ -211,7 +204,7 @@ export default function App() {
           setSelectedService(null);
           setAboutModalOpen(false);
         }}
-        onBookEvent={(type) => openBooking(type, 'book')}
+        onBookEvent={(type) => openBooking(type)}
       />
 
       <GalleryLightbox
@@ -224,7 +217,7 @@ export default function App() {
       <VirtualTourModal
         isOpen={tourOpen}
         onClose={() => setTourOpen(false)}
-        onBookEvent={() => openBooking(undefined, 'book')}
+        onBookEvent={() => openBooking(undefined)}
       />
 
       <AddReviewModal

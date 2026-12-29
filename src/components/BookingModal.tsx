@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Calendar, Calculator, CheckCircle2, Trash2, Phone, ArrowRight } from 'lucide-react';
+import { X, Calculator, CheckCircle2, Phone, ArrowRight } from 'lucide-react';
 import { Booking, PACKAGES, VENUE_INFO } from '../data';
 import { CrownIcon } from './GoldOrnament';
 
@@ -7,22 +7,15 @@ interface BookingModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialEventType?: string;
-  initialTab?: 'book' | 'saved';
-  bookings: Booking[];
   onAddBooking: (booking: Booking) => void;
-  onDeleteBooking: (id: string) => void;
 }
 
 export const BookingModal: React.FC<BookingModalProps> = ({
   isOpen,
   onClose,
   initialEventType,
-  initialTab = 'book',
-  bookings,
   onAddBooking,
-  onDeleteBooking,
 }) => {
-  const [tab, setTab] = useState<'book' | 'saved'>(initialTab);
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -35,11 +28,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
   useEffect(() => {
     if (isOpen) {
-      setTab(initialTab);
       if (initialEventType) setEventType(initialEventType);
       setSubmitted(false);
     }
-  }, [isOpen, initialEventType, initialTab]);
+  }, [isOpen, initialEventType]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -113,82 +105,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
           </button>
         </div>
 
-        {/* Mode Switcher */}
-        <div className="px-6 pt-4 flex items-center gap-2 border-b border-[#e4b852]/15">
-          <button
-            type="button"
-            onClick={() => {
-              setTab('book');
-              setSubmitted(false);
-            }}
-            className={`px-4 py-2 text-[13px] font-medium border-b-2 transition-colors cursor-pointer ${
-              tab === 'book'
-                ? 'border-[#e4b852] text-[#f9e294]'
-                : 'border-transparent text-[#b8ae99] hover:text-[#fffdf7]'
-            }`}
-          >
-            New Reservation
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab('saved')}
-            className={`px-4 py-2 text-[13px] font-medium border-b-2 transition-colors cursor-pointer tabular-nums ${
-              tab === 'saved'
-                ? 'border-[#e4b852] text-[#f9e294]'
-                : 'border-transparent text-[#b8ae99] hover:text-[#fffdf7]'
-            }`}
-          >
-            Saved Requests ({bookings.length})
-          </button>
-        </div>
-
-        {tab === 'saved' ? (
-          <div className="p-6 max-h-[65vh] overflow-y-auto space-y-4">
-            {bookings.length === 0 ? (
-              <div className="py-10 text-center space-y-2">
-                <Calendar className="w-10 h-10 text-[#e4b852]/35 mx-auto" />
-                <p className="text-[15px] text-[#efe8d8]">No reservation requests saved yet.</p>
-                <p className="text-[13px] text-[#9e947e]">
-                  Submit your preferred date and guest count to receive a confirmation call.
-                </p>
-              </div>
-            ) : (
-              bookings.map((b) => (
-                <div
-                  key={b.id}
-                  className="p-4 rounded-xl bg-[#050402] border border-[#e4b852]/30 space-y-2"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <p className="text-[11.5px] text-[#e4b852] tabular-nums">{b.id} · {b.status}</p>
-                      <h4 className="font-display font-semibold text-[17px] text-[#fffdf7]">
-                        {b.eventType}
-                      </h4>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => onDeleteBooking(b.id)}
-                      className="text-[12px] text-[#e08b8b] hover:text-[#ffaaaa] inline-flex items-center gap-1 cursor-pointer"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                      <span>Remove</span>
-                    </button>
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[13px] text-[#dfd7c5] tabular-nums">
-                    <span>Name: {b.fullName}</span>
-                    <span>Date: {b.eventDate}</span>
-                    <span>Phone: {b.phone}</span>
-                    <span>Guests: {b.guestCount}</span>
-                    <span>Package: {b.packageType}</span>
-                    <span className="text-[#f5d980] font-semibold">
-                      Est. PKR {b.totalEstimate.toLocaleString()}
-                    </span>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-        ) : submitted ? (
+        {submitted ? (
           <div className="p-10 text-center space-y-4">
             <CheckCircle2 className="w-12 h-12 text-[#f0c75e] mx-auto" />
             <h4 className="font-display font-bold text-[24px] text-[#fffdf7]">
@@ -200,10 +117,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <button
                 type="button"
-                onClick={() => setTab('saved')}
-                className="gold-btn px-5 py-2.5 rounded-full text-[13px] font-semibold cursor-pointer"
+                onClick={onClose}
+                className="gold-btn px-6 py-2.5 rounded-full text-[13px] font-semibold cursor-pointer"
               >
-                View Saved Requests
+                Done
               </button>
               <a
                 href={VENUE_INFO.whatsappHref}

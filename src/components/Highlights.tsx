@@ -23,27 +23,34 @@ export const Highlights: React.FC = () => {
         }}
       >
         <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 items-center">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 items-stretch gap-y-2 lg:gap-y-0">
             {HIGHLIGHTS.map(({ icon: Icon, line1, line2 }, idx) => (
               <div
                 key={line1}
-                className={`group flex flex-col items-center justify-center text-center px-3 py-3 sm:py-1.5 transition-transform duration-200 hover:-translate-y-0.5 ${
-                  idx > 0 ? 'lg:border-l lg:border-[#e4b852]/38' : ''
+                className={`group relative flex flex-col items-center justify-center text-center px-3 py-4 sm:py-3.5 mx-1 rounded-xl border border-transparent hover:border-[#f9e294]/60 hover:bg-gradient-to-b hover:from-[#e4b852]/20 hover:via-[#e4b852]/10 hover:to-transparent hover:shadow-[0_0_26px_rgba(228,184,82,0.24)] hover:-translate-y-1.5 transition-all duration-300 cursor-pointer ${
+                  idx > 0 ? 'lg:before:content-[""] lg:before:absolute lg:before:-left-1 lg:before:top-4 lg:before:bottom-4 lg:before:w-px lg:before:bg-[#e4b852]/35' : ''
                 } ${idx === HIGHLIGHTS.length - 1 ? 'col-span-2 sm:col-span-1' : ''}`}
               >
-                <Icon
-                  className="w-9 h-9 sm:w-10 sm:h-10 text-[#f6d67d] mb-2 drop-shadow-[0_0_12px_rgba(244,207,117,0.45)] transition-transform duration-200 group-hover:scale-110"
-                  strokeWidth={1.8}
-                  aria-hidden="true"
-                />
-                <span className="text-[14px] sm:text-[15px] font-semibold leading-tight text-[#fffdf7] group-hover:text-[#fae296] transition-colors">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-transparent group-hover:bg-[#e4b852]/18 border border-transparent group-hover:border-[#f9e294]/50 group-hover:shadow-[0_0_22px_rgba(244,207,117,0.48)] flex items-center justify-center mb-2 transition-all duration-300">
+                  <Icon
+                    className="w-8 h-8 sm:w-9 sm:h-9 text-[#f6d67d] drop-shadow-[0_0_12px_rgba(244,207,117,0.42)] transition-transform duration-300 group-hover:scale-110 group-hover:text-[#fff3be]"
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
+                </div>
+                <span className="text-[14px] sm:text-[15px] font-semibold leading-tight text-[#fffdf7] group-hover:text-[#fff0b3] transition-colors duration-300">
                   {line1}
                 </span>
                 {line2 && (
-                  <span className="text-[14px] sm:text-[15px] font-semibold leading-tight text-[#fffdf7] group-hover:text-[#fae296] transition-colors">
+                  <span className="text-[14px] sm:text-[15px] font-semibold leading-tight text-[#fffdf7] group-hover:text-[#fff0b3] transition-colors duration-300">
                     {line2}
                   </span>
                 )}
+                {/* Expanding gold underline bar on hover */}
+                <span
+                  aria-hidden="true"
+                  className="mt-2 h-[2px] w-0 group-hover:w-10 rounded-full bg-gradient-to-r from-transparent via-[#f9e294] to-transparent transition-all duration-300"
+                />
               </div>
             ))}
           </div>

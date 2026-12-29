@@ -116,7 +116,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
             onClick={onOpenBooking}
             className="text-[#e8c66d] hover:underline cursor-pointer"
           >
-            Manage Bookings
+            Book Event
           </button>
         </p>
       </div>
