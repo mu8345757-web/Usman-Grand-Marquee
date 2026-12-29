@@ -1,0 +1,6 @@
+{
+  "name": "Usman Grand Marquee",
+  "description": "Luxury event and wedding venue in Faisalabad, Pakistan. Bookings, services, gallery, and reviews.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
