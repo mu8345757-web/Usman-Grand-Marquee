@@ -208,21 +208,29 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               {WHY_CHOOSE_ITEMS.map(({ icon: Icon, line1, line2, filled }) => (
                 <div
                   key={line1}
-                  className="rounded-xl bg-[#0a0805] border border-[#e4b852]/65 px-3 py-5 flex flex-col items-center justify-center text-center shadow-[0_6px_20px_rgba(0,0,0,0.45)] hover:border-[#f9e294] transition-colors"
+                  className="group rounded-xl bg-[#0a0805] border border-[#e4b852]/65 px-3 py-5 flex flex-col items-center justify-center text-center shadow-[0_6px_20px_rgba(0,0,0,0.45)] hover:border-[#fff0b3] hover:bg-gradient-to-b hover:from-[#e4b852]/20 hover:via-[#e4b852]/10 hover:to-[#0a0805] hover:shadow-[0_12px_30px_rgba(0,0,0,0.6),0_0_26px_rgba(228,184,82,0.28)] hover:-translate-y-1.5 transition-all duration-300 cursor-pointer"
                 >
-                  <Icon
-                    className={`w-9 h-9 text-[#f4cf75] mb-3 ${filled ? 'fill-[#f4cf75]' : ''}`}
-                    strokeWidth={1.6}
-                    aria-hidden="true"
-                  />
-                  <span className="text-[13.5px] font-medium leading-tight text-[#fffdf7]">
+                  <div className="w-12 h-12 rounded-full bg-transparent group-hover:bg-[#e4b852]/18 border border-transparent group-hover:border-[#f9e294]/50 group-hover:shadow-[0_0_22px_rgba(244,207,117,0.48)] flex items-center justify-center mb-2.5 transition-all duration-300">
+                    <Icon
+                      className={`w-8 h-8 text-[#f4cf75] drop-shadow-[0_0_10px_rgba(244,207,117,0.35)] transition-transform duration-300 group-hover:scale-110 group-hover:text-[#fff3be] ${
+                        filled ? 'fill-[#f4cf75] group-hover:fill-[#fff3be]' : ''
+                      }`}
+                      strokeWidth={1.7}
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <span className="text-[13.5px] font-semibold leading-tight text-[#fffdf7] group-hover:text-[#fff0b3] transition-colors duration-300">
                     {line1}
                   </span>
                   {line2 && (
-                    <span className="text-[13.5px] font-medium leading-tight text-[#fffdf7]">
+                    <span className="text-[13.5px] font-semibold leading-tight text-[#fffdf7] group-hover:text-[#fff0b3] transition-colors duration-300">
                       {line2}
                     </span>
                   )}
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-[2px] w-0 group-hover:w-10 rounded-full bg-gradient-to-r from-transparent via-[#f9e294] to-transparent transition-all duration-300"
+                  />
                 </div>
               ))}
             </div>
